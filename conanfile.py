@@ -41,6 +41,7 @@ class SimpleBLEConan(ConanFile):
         "logging": "INFO"
     }
 
+    @property
     def _min_cppstd(self):
         return "20" if self.settings.os == "Windows" else "17"
 
