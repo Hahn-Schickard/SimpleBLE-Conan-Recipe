@@ -21,6 +21,7 @@ class SimpleBLEConan(ConanFile):
     options = {
         "shared": [True, False],
         "fPIC": [True, False],
+        # Plain option emulates a bluetooth adapter, used for debugging
         "plain": [True, False],
         "use_dbus": [True, False],
         "logging": [
