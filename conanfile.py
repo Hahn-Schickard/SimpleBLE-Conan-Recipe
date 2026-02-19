@@ -68,7 +68,8 @@ class SimpleBLEConan(ConanFile):
         tc.user_presets_path = False
         tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
         tc.variables["SIMPLEBLE_PLAIN"] = self.options.plain
-        tc.variables["SIMPLEBLE_USE_SESSION_DBUS"] = self.options.use_dbus
+        if self.options.use_dbus is not None:
+            tc.variables["SIMPLEBLE_USE_SESSION_DBUS"] = self.options.use_dbus
         tc.variables["SIMPLEBLE_LOG_LEVEL"] = self.options.logging
         tc.generate()
 
