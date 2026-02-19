@@ -73,6 +73,7 @@ class SimpleBLEConan(ConanFile):
         tc.user_presets_path = False
         if self.settings.os == "Windows" and self.settings.compiler in ["gcc", "clang"]:
             tc.extra_cxxflags.append("-fcoroutines")
+            tc.variables["CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS"] = True
         tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
         tc.variables["SIMPLEBLE_PLAIN"] = self.options.plain
         if self.options.get_safe("use_dbus"):
