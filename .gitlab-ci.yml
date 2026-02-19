@@ -10,6 +10,7 @@ variables:
 .windows-matrix:
   variables:
     CPP_STD: "20"
+    EXTRA_OPTIONS: "-o simpleble/*:shared=True"
   parallel:
     matrix:
       - VERSION: ["0.12.1"]
@@ -56,6 +57,7 @@ variables:
      -s:b compiler.cppstd=${CPP_STD}
      -o simpleble/*:plain=${PLAIN}
      -o simpleble/*:use_dbus=${USE_DBUS}
+     ${EXTRA_OPTIONS}
 
 build:linux: 
   extends:
