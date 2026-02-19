@@ -1,0 +1,94 @@
+from conan import ConanFile
+from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
+from conan.tools.files import copy, collect_libs, get, rmdir
+from conan.tools.build import check_min_cppstd
+import os
+
+required_conan_version = ">=2.0"
+
+
+class SimpleBLEConan(ConanFile):
+    name = "simpleble"
+    description = "The ultimate cross-platform library and bindings "
+    "for Bluetooth Low Energy (BLE), designed for simplicity and ease of use"
+    license = ("BUSL-1.1", "GPL-3.0")
+    url = "https://github.com/simpleble/simpleble"
+    homepage = "https://simpleble.org/"
+    topics = ("Bluetooth", "BLE", "GAT")
+
+    package_type = "library"
+    settings = "os", "arch", "compiler", "build_type"
+    options = {
+        "shared": [True, False],
+        "fPIC": [True, False],
+        "plain": [True, False],
+        "use_dbus": [True, False],
+        "logging": [
+            "VERBOSE",
+            "DEBUG",
+            "INFO",
+            "WARN",
+            "ERROR",
+            "FATAL"
+        ]
+    }
+    default_options = {
+        "shared": False,
+        "fPIC": True,
+        "plain": False,
+        "use_dbus": False,
+        "logging": "INFO"
+    }
+
+    def config_options(self):
+        if self.settings.os == "Windows":
+            del self.options.fPIC
+            del self.options.use_dbus
+
+    def configure(self):
+        if self.options.shared:
+            self.options.rm_safe("fPIC")
+
+    def layout(self):
+        cmake_layout(self, src_folder="src")
+
+    def requirements(self):
+        if self.settings.os == "Linux":
+            self.requires("dbus/1.15.8")
+
+    def validate(self):
+        if self.settings.compiler.get_safe("cppstd"):
+            check_min_cppstd(self, "17")
+
+    def source(self):
+        get(self, **self.conan_data["sources"][self.version], strip_root=True)
+
+    def generate(self):
+        tc = CMakeToolchain(self)
+        tc.user_presets_path = False
+        tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
+        tc.variables["SIMPLEBLE_PLAIN"] = self.options.plain
+        tc.variables["SIMPLEBLE_USE_SESSION_DBUS"] = self.options.use_dbus
+        tc.variables["SIMPLEBLE_LOG_LEVEL"] = self.options.logging
+        tc.generate()
+
+        deps = CMakeDeps(self)
+        deps.generate()
+
+    def build(self):
+        cmake = CMake(self)
+        cmake.configure(build_script_folder="simpleble")
+        cmake.build()
+
+    def package(self):
+        copy(self, "LICENSE", src=self.source_folder,
+             dst=os.path.join(self.package_folder, "licenses"))
+        cmake = CMake(self)
+        cmake.install()
+        rmdir(self, os.path.join(self.package_folder, "lib", "cmake"))
+
+    def package_info(self):
+        self.cpp_info.set_property("cmake_file_name", "simpleble")
+        self.cpp_info.set_property("cmake_target_name", "simpleble::simpleble")
+        self.cpp_info.libs = collect_libs(self)
+
