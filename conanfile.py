@@ -2,7 +2,6 @@ from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
 from conan.tools.files import copy, collect_libs, get, rmdir
 from conan.tools.build import check_min_cppstd
-from conan.errors import ConanInvalidConfiguration
 import os
 
 required_conan_version = ">=2.0"
@@ -60,10 +59,6 @@ class SimpleBLEConan(ConanFile):
     def validate(self):
         if self.settings.compiler.get_safe("cppstd"):
             check_min_cppstd(self, "17")
-
-        if self.settings.os == "Windows" and not self.options.shared:
-            raise ConanInvalidConfiguration("Can not build a static library. "
-                                            "Windows does not allow static linking to Windows SDK")
 
     def source(self):
         get(self, **self.conan_data["sources"][self.version], strip_root=True)
