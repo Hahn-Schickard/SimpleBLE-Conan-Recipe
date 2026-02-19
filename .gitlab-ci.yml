@@ -67,6 +67,9 @@ build:windows:
     - .windows-matrix
     - .build
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
+  before_script:
+   - !reference [.conan-setup, before_script] 
+   - pacman -S --needed --noconfirm mingw-w64-x86_64-cppwinrt
 
 .upload:
   stage: package
