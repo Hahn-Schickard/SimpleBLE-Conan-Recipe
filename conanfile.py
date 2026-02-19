@@ -41,6 +41,9 @@ class SimpleBLEConan(ConanFile):
         "logging": "INFO"
     }
 
+    def _min_cppstd(self):
+        return "20" if self.settings.os == "Windows" else "17"
+
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
@@ -59,7 +62,7 @@ class SimpleBLEConan(ConanFile):
 
     def validate(self):
         if self.settings.compiler.get_safe("cppstd"):
-            check_min_cppstd(self, "17")
+            check_min_cppstd(self, self._min_cppstd)
 
     def source(self):
         get(self, **self.conan_data["sources"][self.version], strip_root=True)
