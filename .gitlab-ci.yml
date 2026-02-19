@@ -8,6 +8,8 @@ variables:
   PROJECT_NAME: "simpleble"  
 
 .windows-matrix:
+  variables:
+    CPP_STD: "20"
   parallel:
     matrix:
       - VERSION: ["0.12.1"]
@@ -15,6 +17,8 @@ variables:
         USE_DBUS: ["True", "False"]
 
 .linux-matrix:
+  variables:
+    CPP_STD: "17"
   parallel:
     matrix:
       - VERSION: ["0.12.1"]
@@ -48,8 +52,8 @@ variables:
      conan create . 
      --version=${VERSION} 
      --build=missing 
-     -s:h compiler.cppstd=17 
-     -s:b compiler.cppstd=17 
+     -s:h compiler.cppstd=${CPP_STD} 
+     -s:b compiler.cppstd=${CPP_STD}
      -o simpleble/*:plain=${PLAIN}
      -o simpleble/*:use_dbus=${USE_DBUS}
 
