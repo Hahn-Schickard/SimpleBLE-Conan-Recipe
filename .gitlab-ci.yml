@@ -57,7 +57,6 @@ variables:
      -s:b compiler.cppstd=${CPP_STD}
      -o simpleble/*:plain=${PLAIN}
      -o simpleble/*:use_dbus=${USE_DBUS}
-     ${EXTRA_OPTIONS}
 
 build:linux: 
   extends:
