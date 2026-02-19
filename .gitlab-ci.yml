@@ -11,7 +11,6 @@ variables:
   parallel:
     matrix:
       - VERSION: ["0.12.1"]
-        SHARED: ["True", "False"]
         PLAIN: ["True", "False"]
         USE_DBUS: ["True", "False"]
 
@@ -24,7 +23,6 @@ variables:
           "debian-bookworm-slim",
           "fedora-latest"
         ]
-        SHARED: ["True", "False"]
         PLAIN: ["True", "False"]
         USE_DBUS: ["True", "False"]
 
@@ -52,7 +50,6 @@ variables:
      --build=missing 
      -s:h compiler.cppstd=17 
      -s:b compiler.cppstd=17 
-     -o simpleble/*:shared=${SHARED}
      -o simpleble/*:plain=${PLAIN}
      -o simpleble/*:use_dbus=${USE_DBUS}
 
