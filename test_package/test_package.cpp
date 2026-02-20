@@ -5,16 +5,7 @@
 using namespace std;
 using namespace std::chrono_literals;
 
-// Declare extern symbols
-std::chrono::steady_clock::duration
-    SimpleBLE::Config::SimpleBluez::connection_timeout;
-std::chrono::steady_clock::duration
-    SimpleBLE::Config::SimpleBluez::disconnection_timeout;
-
 int main(int argc, char **argv) {
-  SimpleBLE::Config::SimpleBluez::connection_timeout = 1s;
-  SimpleBLE::Config::SimpleBluez::disconnection_timeout = 1s;
-
   cout << "Using " << SimpleBLE::get_simpleble_version() << " SimpleBLE"
        << endl;
 
