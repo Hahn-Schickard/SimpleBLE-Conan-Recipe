@@ -1,6 +1,6 @@
 from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
-from conan.tools.files import copy, collect_libs, get, rmdir
+from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, collect_libs, get, rmdir
 from conan.tools.build import check_min_cppstd
 import os
 
@@ -44,6 +44,9 @@ class SimpleBLEConan(ConanFile):
     @property
     def _min_cppstd(self):
         return "20" if self.settings.os == "Windows" else "17"
+    
+    def export_sources(self):
+        export_conandata_patches(self)
 
     def config_options(self):
         if self.settings.os == "Windows":
@@ -85,6 +88,7 @@ class SimpleBLEConan(ConanFile):
         deps.generate()
 
     def build(self):
+        apply_conandata_patches(self)
         cmake = CMake(self)
         cmake.configure(build_script_folder="simpleble")
         cmake.build()

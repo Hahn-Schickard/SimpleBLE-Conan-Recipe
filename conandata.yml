@@ -2,4 +2,8 @@ sources:
   "0.12.1":
     url: "https://github.com/simpleble/simpleble/archive/refs/tags/v0.12.1.tar.gz"
     sha256: "0657b2b8c7f449d0edba06b94f40723034f4ceb214ddd4a638206d071f30e959"
-  
+patches:
+  "0.12.1":
+    - patch_file: "patches/0001-add-windows-sdk.patch"
+      patch_description: "add linking to WindowsApps.lib"
+      patch_type: "portability"
