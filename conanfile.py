@@ -107,3 +107,8 @@ class SimpleBLEConan(ConanFile):
 
         if self.settings.os in ("Linux", "FreeBSD"):
             self.cpp_info.system_libs.extend(["pthread"])
+        elif self.settings.os == "Windows":
+            self.cpp_info.system_libs.extend([
+                "runtimeobject",
+                "windowsapp"
+            ])
