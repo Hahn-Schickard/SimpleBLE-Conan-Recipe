@@ -1,19 +1,11 @@
---- simpleble/CMakeLists.txt	2026-02-20 11:13:04.048794756 +0100
-+++ simpleble/CMakeLists.txt	2026-02-20 11:13:19.208371035 +0100
-@@ -307,7 +307,6 @@
- 
- elseif(SIMPLEBLE_BACKEND_WINDOWS)
-     message(STATUS "Windows Host Detected")
--    find_package(WindowsSDK REQUIRED)
- 
-     set(WINVERSION_CODE 0x0A00) # Selected Windows 10 based on https://docs.microsoft.com/en-us/cpp/porting/modifying-winver-and-win32-winnt
- 
-@@ -339,8 +338,6 @@
+--- simpleble/CMakeLists.txt	2026-02-12 08:50:43.000000000 +0100
++++ simpleble/CMakeLists.txt	2026-02-20 13:30:32.106392472 +0100
+@@ -338,6 +339,8 @@
          ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/windows/MtaManager.cpp
          ${CMAKE_CURRENT_SOURCE_DIR}/src/backends/windows/Utils.cpp)
  
--    target_link_libraries(simpleble PUBLIC windowsapp.lib)
--
++    target_link_libraries(simpleble PUBLIC runtimeobject windowsapp)
++
  elseif(SIMPLEBLE_BACKEND_MACOS OR SIMPLEBLE_BACKEND_IOS)
      message(STATUS "Darwin / iOS Host Detected")
  
