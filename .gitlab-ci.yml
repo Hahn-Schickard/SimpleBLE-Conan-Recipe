@@ -58,7 +58,14 @@ build:linux:
     - .linux-matrix
     - .build
   image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
-
+  before_script:
+    # scary looking bash echo command to print out conan package options 
+    - echo "*** Running conan configuration $(\
+      [ "$SHARED" = "True" ] && echo "SHARED" || echo "STATIC"\
+      )$([ "$PLAIN" = "True" ] && echo "-PLAIN" || echo ""\
+      )$([ "$DBUS" = "True" ] && echo "-DBUS" || echo "" ) ***"
+    - !reference [.conan-setup, before_script]
+    
 build:windows: 
   stage: build
   tags:
@@ -68,11 +75,13 @@ build:windows:
     - .build
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
   before_script:
-   - !reference [.conan-setup, before_script] 
-   - pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-cppwinrt
-   - choco install -y windows-sdk-10.1 --version=10.1.18362.1
-   - Import-Module $env:ChocolateyInstall\helpers\chocolateyProfile.psm1
-   - refreshenv
+    # scary looking powershell echo command to print out conan package options
+    - Write-Host ("*** Running conan configuration " +
+      ($SHARED -replace '^True$', 'SHARED' -replace '^False$', 'STATIC') +
+      ($PLAIN  -replace '^True$', '-PLAIN'  -replace '^False$', '') +
+      ($DBUS   -replace '^True$', '-DBUS'   -replace '^False$', '') +
+      " ***")
+    - !reference [.conan-setup, before_script]
 
 .upload:
   stage: package
