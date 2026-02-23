@@ -7,36 +7,30 @@ variables:
   CONAN_HOME: "${CI_PROJECT_DIR}/.conan2"
   PROJECT_NAME: "simpleble"  
 
+.version: &version
+  VERSION: ["0.12.1"]
+
+.package-options: &package-options
+  SHARED: ["True", "False"]
+  PLAIN: ["True", "False"]
+  USE_DBUS: ["True", "False"]
+
 .windows-matrix:
-  variables:
-    CPP_STD: "20"
-    EXTRA_OPTIONS: "-o simpleble/*:shared=True"
   parallel:
     matrix:
-      - VERSION: ["0.12.1"]
-        SHARED: ["True", "False"]
-        PLAIN: ["True", "False"]
-        USE_DBUS: ["True", "False"]
+      - <<: *version
+        <<: *package-options
 
 .linux-matrix:
-  variables:
-    CPP_STD: "17"
   parallel:
     matrix:
-      - VERSION: ["0.12.1"]
+      - <<: *version
+        <<: *package-options
         ENVIRONMENT: [
           "debian-bullseye-slim",
           "debian-bookworm-slim",
           "fedora-latest"
         ]
-        SHARED: ["True", "False"]
-        PLAIN: ["True", "False"]
-        USE_DBUS: ["True", "False"]
-
-.upload-matrix:
-  parallel:
-    matrix:
-      - VERSION: ["0.12.1"]
 
 .conan-setup:
   tags:
@@ -55,8 +49,6 @@ variables:
      conan create . 
      --version=${VERSION} 
      --build=missing 
-     -s:h compiler.cppstd=${CPP_STD} 
-     -s:b compiler.cppstd=${CPP_STD}
      -o simpleble/*:shared=${SHARED}
      -o simpleble/*:plain=${PLAIN}
      -o simpleble/*:use_dbus=${USE_DBUS}
@@ -87,8 +79,10 @@ build:windows:
   image: ${DOCKER_REGISTRY}/hs-conan-debian-bookworm-slim:${IMAGE_VER}
   dependencies: []
   extends:
-    - .upload-matrix
     - .conan-setup
+  parallel:
+    matrix:
+      - <<: *version
   script:
     - > 
      conan create . 
@@ -96,8 +90,6 @@ build:windows:
      --user=hahn-schickard
      --channel=stable
      --build=missing
-     -s:h compiler.cppstd=17
-     -s:b compiler.cppstd=17
 
 upload:debug:
   extends: .upload    
