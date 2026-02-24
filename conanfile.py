@@ -51,6 +51,7 @@ class SimpleBLEConan(ConanFile):
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
+            del self.options.shared
             del self.options.use_dbus
 
     def configure(self):
@@ -77,7 +78,8 @@ class SimpleBLEConan(ConanFile):
         if self.settings.os == "Windows" and self.settings.compiler in ["gcc", "clang"]:
             tc.extra_cxxflags.append("-fcoroutines")
             tc.variables["CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS"] = True
-        tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
+        if self.options.get_safe("shared"):
+            tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
         tc.variables["SIMPLEBLE_PLAIN"] = self.options.plain
         if self.options.get_safe("use_dbus"):
             tc.variables["SIMPLEBLE_USE_SESSION_DBUS"] = self.options.use_dbus

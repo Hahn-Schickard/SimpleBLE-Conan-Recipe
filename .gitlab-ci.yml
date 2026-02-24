@@ -11,11 +11,12 @@ variables:
   VERSION: ["0.12.1"]
 
 .package-options: &package-options
-  SHARED: ["True", "False"]
   PLAIN: ["True", "False"]
   USE_DBUS: ["True", "False"]
 
 .windows-matrix:
+  variables:
+    SHARED: "False"
   parallel:
     matrix:
       - <<: *version
@@ -26,6 +27,7 @@ variables:
     matrix:
       - <<: *version
         <<: *package-options
+        SHARED: ["True", "False"]
         ENVIRONMENT: [
           "debian-bullseye-slim",
           "debian-bookworm-slim",
