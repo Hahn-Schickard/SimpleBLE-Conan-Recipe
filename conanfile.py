@@ -1,4 +1,5 @@
 from conan import ConanFile
+from conan.errors import ConanInvalidConfiguration
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain, cmake_layout
 from conan.tools.files import apply_conandata_patches, copy, export_conandata_patches, get, rmdir
 from conan.tools.build import check_min_cppstd
@@ -44,7 +45,7 @@ class SimpleBLEConan(ConanFile):
     @property
     def _min_cppstd(self):
         return "20" if self.settings.os == "Windows" else "17"
-    
+
     def export_sources(self):
         export_conandata_patches(self)
 
@@ -69,6 +70,15 @@ class SimpleBLEConan(ConanFile):
         if self.settings.compiler.get_safe("cppstd"):
             check_min_cppstd(self, self._min_cppstd)
 
+        if (self.settings.os == "Windows" and
+            self.settings.compiler != "msvc" and
+                self.options.shared):
+            raise ConanInvalidConfiguration(
+                "Building SimpleBLE as a shared library on Windows systems "
+                "with non MSVC compiler is not supported. Please use MSVC "
+                "compiler to build a shared library or build SimpleBLE as "
+                "a static library instead")
+
     def source(self):
         get(self, **self.conan_data["sources"][self.version], strip_root=True)
 
@@ -78,8 +88,7 @@ class SimpleBLEConan(ConanFile):
         if self.settings.os == "Windows" and self.settings.compiler in ["gcc", "clang"]:
             tc.extra_cxxflags.append("-fcoroutines")
             tc.variables["CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS"] = True
-        if self.options.get_safe("shared"):
-            tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
+        tc.variables["BUILD_SHARED_LIBS"] = self.options.shared
         tc.variables["SIMPLEBLE_PLAIN"] = self.options.plain
         if self.options.get_safe("use_dbus"):
             tc.variables["SIMPLEBLE_USE_SESSION_DBUS"] = self.options.use_dbus
