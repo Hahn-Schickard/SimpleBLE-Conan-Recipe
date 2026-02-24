@@ -45,7 +45,7 @@
 -    }
 +template <typename async_t> static auto async_get(async_t const &async) {
 +  using namespace std::chrono_literals;
-+  if (async.wait_for(10s) == AsyncStatus::Foundation::AsyncStatus::Started) {
++  if (async.wait_for(10s) == Foundation::AsyncStatus::Started) {
 +    throw SimpleBLE::Exception::BaseException("Windows async operation call timed-out");
 +  }
 +  try {
