@@ -3,7 +3,7 @@ stages:
   - package
 
 variables:
-  IMAGE_VER: "6.7.3"
+  IMAGE_VER: "6.7.4"
   CONAN_HOME: "${CI_PROJECT_DIR}/.conan2"
   PROJECT_NAME: "simpleble"  
 
