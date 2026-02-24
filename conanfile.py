@@ -52,7 +52,6 @@ class SimpleBLEConan(ConanFile):
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
-            del self.options.shared
             del self.options.use_dbus
 
     def configure(self):
