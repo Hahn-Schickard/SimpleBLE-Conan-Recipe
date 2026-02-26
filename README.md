@@ -33,12 +33,23 @@ This repository provides the recipe for creating a [Conan Package](https://conan
  - iOS 15.8 and newer
 
 ## Building the package
+> [!IMPORTANT] 
+> Only run the following commands **inside** the root directory of this project.
+
+> [!WARNING]
+> Running the following commands outside the root directory of this project will either fail or create conan packages for other conan recipes.
 
 To build the package locally, run the following command inside the project root:
 
 `conan create . --version=0.12.1 --user=hahn-schickard --channel=stable --build=missing`
 
 ## Using the package
+> [!IMPORTANT] 
+> **DO NOT** use the following instructions inside this project directory. 
+> Only run the following commands outside this project directory. 
+
+> [!WARNING]
+> Running the following commands inside this project directory fail since this project is recipe.
 
 To consume the package, define either `conanfile.txt` or `conanfile.py` files in your project and use conan to install the package. 
 
