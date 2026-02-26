@@ -49,7 +49,7 @@ To build the package locally, run the following command inside the project root:
 > Only run the following commands outside this project directory. 
 
 > [!WARNING]
-> Running the following commands inside this project directory fail since this project is recipe.
+> Running the following commands inside this project directory will fail.
 
 To consume the package, define either `conanfile.txt` or `conanfile.py` files in your project and use conan to install the package. 
 
