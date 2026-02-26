@@ -1,2 +1,3 @@
 test_package/build
 test_package/CMakeUserPresets.json
+.gitlab-ci.yml
