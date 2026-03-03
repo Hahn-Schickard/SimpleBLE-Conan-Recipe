@@ -1,0 +1,23 @@
+--- simpleble/src/backends/windows/Utils.h	2026-02-12 08:50:43.000000000 +0100
++++ simpleble/src/backends/windows/Utils.h	2026-02-24 15:08:40.955265263 +0100
+@@ -14,8 +14,6 @@
+ using namespace winrt::Windows;
+ using namespace winrt::Windows::Storage::Streams;
+ 
+-constexpr uint32_t TEN_SECONDS_IN_MSECS = 10000;
+-
+ namespace SimpleBLE {
+ void initialize_winrt();
+ 
+@@ -32,8 +30,9 @@
+ 
+ template <typename async_t>
+ static auto async_get(async_t const& async) {
+-    if (async.Status() == Foundation::AsyncStatus::Started) {
+-        wait_for_completed(async, TEN_SECONDS_IN_MSECS);
++    using namespace std::chrono_literals;
++    if (async.wait_for(10s) == Foundation::AsyncStatus::Started) {
++        throw SimpleBLE::Exception::BaseException("Windows async operation call timed-out");
+     }
+     try {
+         return async.GetResults();
